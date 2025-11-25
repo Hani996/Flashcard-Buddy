@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Flashcard Buddy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Flashcard Buddy</h1>
+            <p class="subtitle">Lerne mit digitalen Karteikarten</p>
+        </header>
+
+        <main>
+            <!-- Formular zum Hinzufügen -->
+            <section class="add-card-section">
+                <h2>Neue Karte hinzufügen</h2>
+                <form id="add-card-form">
+                    <div class="form-group">
+                        <label for="card-front">Vorderseite (Frage):</label>
+                        <input type="text" id="card-front" placeholder="z.B. Was ist JavaScript?" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="card-back">Rückseite (Antwort):</label>
+                        <textarea id="card-back" placeholder="z.B. Eine Programmiersprache für interaktive Webseiten"
+                            rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Karte hinzufügen</button>
+                    </div>
+                    <!-- Platz für Error/Success Messages -->
+                    <div id="form-error" class="error-message" style="display: none;"></div>
+                    <div id="form-success" class="success-message" style="display: none;"></div>
+                </form>
+            </section>
+
+            <!-- Karten anzeigen -->
+            <section class="cards-section">
+                <div class="section-header">
+                    <h2>Meine Karten (<span id="card-count">0</span>)</h2>
+                    <button id="clear-all-btn" class="btn btn-danger-small" style="display: none;">
+                        Alle löschen
+                    </button>
+                </div>
+                <div id="cards-container">
+                    <!-- Karten werden hier dynamisch eingefügt -->
+                    <div class="empty-state">
+                        <p>📭 Noch keine Karten vorhanden.</p>
+                        <p class="empty-hint">Füge deine erste Karte oben hinzu!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
